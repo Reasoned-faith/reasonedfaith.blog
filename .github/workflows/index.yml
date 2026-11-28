@@ -1,0 +1,51 @@
+name: IndexNow
+
+on:
+  workflow_dispatch:        # lets you run it by hand: Actions > IndexNow > Run workflow
+  push:
+    branches: [main]
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to deploy
+        run: sleep 120
+
+      - name: Download sitemap
+        run: |
+          curl -fsS --retry 5 --retry-delay 10 https://reasonedfaith.blog/sitemap.xml -o sitemap.xml
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' > urls.txt
+          echo "Found $(wc -l < urls.txt) URLs"
+          test -s urls.txt
+
+      - name: Check key file is live
+        run: |
+          KEY=7dabbf50daa4c6cce23d0689630ecf45
+          test "$(curl -fsS https://reasonedfaith.blog/$KEY.txt | tr -d '[:space:]')" = "$KEY"
+
+      - name: Submit URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error
+          HOST = "reasonedfaith.blog"
+          KEY = "7dabbf50daa4c6cce23d0689630ecf45"
+          urls = [u.strip() for u in open("urls.txt") if u.strip().startswith("https://" + HOST)]
+          body = json.dumps({
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": f"https://{HOST}/{KEY}.txt",
+              "urlList": urls[:10000],
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          try:
+              with urllib.request.urlopen(req) as r:
+                  print("Submitted", len(urls), "URLs. HTTP status:", r.status)
+          except urllib.error.HTTPError as e:
+              print("IndexNow error:", e.code, e.read().decode())
+              raise
+          PY
