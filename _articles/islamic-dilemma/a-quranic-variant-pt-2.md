@@ -2,6 +2,9 @@
 title: "A Quranic Variant That Makes Differences Pt 2"
 author: "Anthony William"
 date: 2026-10-14
+excerpt: "Quran 36:38, the Abu Dharr report on where the sun goes, and a Companion reading that changes the verse’s meaning: what the sources say."
+tags: ["Quran", "Quran 36:38", "Hadith", "Islamic Dilemma", "Quranic Variants"]
+series: "A Quranic Variant That Makes Differences"
 redirect_from:
   - "/articles/islamic dilemma/2026-10-14-a-quranic-variant-pt-2.html"
 ---
