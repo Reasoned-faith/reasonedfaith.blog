@@ -1,6 +1,8 @@
 ---
 title: "The Quran: Sunni Islam’s Multiple Gods?"
 date: 2026-09-23
+excerpt: "Quoting IslamQA.org, this post shows how the Sunni claim that the Quran is uncreated speech makes it a second divinity beside Allah."
+tags: ["Uncreated Quran", "Sunni Islam", "Quran", "Islamic Dilemma"]
 redirect_from:
   - "/articles/islamic dilemma/the-quran-sunni-islams-multiple-gods.html"
 ---
