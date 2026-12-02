@@ -46,9 +46,48 @@ layout: default
   {%- assign rt_min = content | strip_html | number_of_words | divided_by: 220 | plus: 1 -%}
   <div class="ap-meta">{{ page.author | default: site.author }}{% if page.date %} · {{ page.date | date: "%-d %B %Y" }}{% endif %}{% if page.updated %} · Updated {{ page.updated | date: "%-d %B %Y" }}{% endif %} · {{ rt_min }} min read</div>
   {% if page.excerpt %}<p class="ap-lead">{{ page.excerpt }}</p>{% endif %}
+  {%- if page.series -%}
+  {%- assign ser = arts | where: "series", page.series | sort: "date" -%}
+  {%- if ser.size > 1 %}
+  <nav class="series" aria-label="Series: {{ page.series | escape }}">
+    <b>Series: {{ page.series }}</b>
+    <ol>
+    {%- for s in ser %}
+      <li>{% if s.url == page.url %}<span aria-current="page">{{ s.title }}</span>{% else %}<a href="{{ s.url | relative_url }}">{{ s.title }}</a>{% endif %}</li>
+    {%- endfor %}
+    </ol>
+  </nav>
+  {%- endif -%}
+  {%- endif %}
   <nav class="toc" id="toc" aria-label="Contents" hidden></nav>
   {{ content }}
+  {%- if page.series and ser.size > 1 -%}
+    {%- for s in ser -%}{%- if s.url == page.url -%}{%- assign si = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+    {%- assign sp = si | minus: 1 -%}{%- assign sn = si | plus: 1 -%}
+  <nav class="series-nav" aria-label="Previous and next in series">
+    {%- if si > 0 %}<a class="sn-prev" href="{{ ser[sp].url | relative_url }}"><small>← Previous</small><span>{{ ser[sp].title }}</span></a>{% endif %}
+    {%- if sn < ser.size %}<a class="sn-next" href="{{ ser[sn].url | relative_url }}"><small>Next →</small><span>{{ ser[sn].title }}</span></a>{% endif %}
+  </nav>
+  {%- endif %}
+  {%- if page.tags and page.tags.size > 0 %}
+  <p class="art-tags"><b>Tags:</b>
+    {%- for t in page.tags %} <a href="{{ '/tags/' | relative_url }}#t-{{ t | slugify }}">{{ t }}</a>{% endfor %}
+  </p>
+  {%- endif %}
 </article>
+{%- comment -%} BreadcrumbList structured data (mirrors the visible breadcrumb) {%- endcomment -%}
+{%- if sub != "" -%}{%- assign bc_last = 4 -%}{%- else -%}{%- assign bc_last = 3 -%}{%- endif -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":{{ '/' | absolute_url | jsonify }}},
+{"@type":"ListItem","position":2,"name":{{ cname | strip | jsonify }}{% if curl_s != "" %},"item":{{ curl_s | absolute_url | jsonify }}{% endif %}},
+{%- if sub != "" %}
+{"@type":"ListItem","position":3,"name":{{ sname | strip | jsonify }}{% if surl2_s != "" %},"item":{{ surl2_s | absolute_url | jsonify }}{% endif %}},
+{%- endif %}
+{"@type":"ListItem","position":{{ bc_last }},"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+]}
+</script>
+
 </div><aside class="col-side">
 {% include main-categories.html %}
 
