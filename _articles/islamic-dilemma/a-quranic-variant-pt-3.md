@@ -2,6 +2,9 @@
 title: "A Quranic Variant That Makes Differences Pt 3"
 author: "Anthony William"
 date: 2026-10-15
+excerpt: "The Quran says some verses have meanings known only to Allah. Why that raises difficulties for the claim of a perfectly clear, preserved revelation."
+tags: ["Quran", "Preservation of the Quran", "Islamic Dilemma", "Quranic Variants"]
+series: "A Quranic Variant That Makes Differences"
 redirect_from:
   - "/articles/islamic dilemma/2026-10-15-a-quranic-variant-pt-3.html"
 ---
