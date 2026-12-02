@@ -1,6 +1,8 @@
 ---
 title: "Cain, the Fallen Angels and the Flood"
 date: 2026-09-15
+tags: ["Cain", "Fallen Angels", "Flood Narrative", "Genesis", "Biblical Theology"]
+series: "Cain, Fallen Angels and the Gods of the Nations"
 excerpt: "A study of Genesis 6: the three main interpretations of the sons of God, the biblical teaching on fallen angels, the flood narrative, and its use in the New Testament."
 redirect_from:
   - "/articles/christian theology/2026-09-15-cain-fallen-angels-and-the-flood-part-two.html"
