@@ -2,11 +2,23 @@
 layout: null
 sitemap: false
 ---
+{%- include data.html -%}
+{%- assign newest = arts | first -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.pages -%}
 {%- unless p.url contains '.' or p.sitemap == false %}
-  <url><loc>{{ p.url | absolute_url }}</loc></url>
+  {%- assign lm = "" -%}
+  {%- if p.url == '/' or p.url == '/articles/' or p.url == '/tags/' -%}
+    {%- assign lm = newest.updated | default: newest.date | date_to_xmlschema -%}
+  {%- elsif p.layout == 'category' -%}
+    {%- assign cm_pp = p.path | split: "/" -%}
+    {%- assign cm_pre = "_articles/" | append: cm_pp[1] | append: "/" -%}
+    {%- if cm_pp.size == 4 -%}{%- assign cm_pre = cm_pre | append: cm_pp[2] | append: "/" -%}{%- endif -%}
+    {%- assign cm_a = arts | where_exp: "a", "a.relative_path contains cm_pre" | first -%}
+    {%- if cm_a -%}{%- assign lm = cm_a.updated | default: cm_a.date | date_to_xmlschema -%}{%- endif -%}
+  {%- endif %}
+  <url><loc>{{ p.url | absolute_url }}</loc>{% if lm != "" %}<lastmod>{{ lm }}</lastmod>{% endif %}</url>
 {%- endunless -%}
 {%- endfor -%}
 {%- for a in site.articles %}
