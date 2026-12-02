@@ -34,6 +34,7 @@ excerpt_separator: ""
 plugins:
   - jekyll-sitemap         # fallback; your own sitemap.xml overrides it
   - jekyll-feed
+  - jekyll-redirect-from
 
 exclude: [README.md, HOW-TO-POST-ARTICLES.md, Gemfile, Gemfile.lock, _templates]
 
