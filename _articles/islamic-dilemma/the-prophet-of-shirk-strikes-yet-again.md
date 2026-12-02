@@ -2,6 +2,8 @@
 seo_title: "The Prophet of Shirk Strikes Yet Again"
 title: "The Prophet of Shirk Strikes Yet Again: The Satanic Verses and the Protection of Christ"
 date: 2026-10-04
+excerpt: "The Quran says Satan deceived every messenger and prophet. A Christian look at the Satanic Verses and the protection of Christ."
+tags: ["Satanic Verses", "Shirk", "Islamic Dilemma", "Quran", "Christian Apologetics"]
 redirect_from:
   - "/articles/islamic dilemma/The-Prophet-of-Shirk-Strikes-Yet-Again.html"
 ---
