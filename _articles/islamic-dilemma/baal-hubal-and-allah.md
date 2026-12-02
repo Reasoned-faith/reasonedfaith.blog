@@ -1,6 +1,8 @@
 ---
 title: "Ba’al, Hubal, and Allah"
 date: 2026-10-11
+excerpt: "Does pre-Islamic Arabia reveal a link between Baal worship, the Meccan idol Hubal and the name Allah? A look at the historical evidence."
+tags: ["Allah", "Hubal", "Baal", "Pre-Islamic Arabia", "Islamic Dilemma"]
 redirect_from:
   - "/articles/islamic dilemma/2026-10-11-baal-hubal-and-allah (1).html"
 ---
