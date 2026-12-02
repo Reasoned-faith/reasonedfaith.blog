@@ -1,6 +1,8 @@
 ---
 title: "Cain and the Way of Cain"
 date: 2026-09-01
+tags: ["Cain", "Genesis", "Biblical Theology", "Fallen Angels"]
+series: "Cain, Fallen Angels and the Gods of the Nations"
 excerpt: "A study of Genesis 4: how the narrative presents Cain's choice, where biblical and Jewish tradition locates the source of his evil, and how his family introduces the problem the flood addresses."
 redirect_from:
   - "/articles/christian theology/2026-09-01-cain-the-way-of-cain-part-one.html"
