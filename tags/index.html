@@ -19,7 +19,9 @@ excerpt: Browse every topic covered on Reasoned Faith and jump straight to the a
     {%- assign n = tagged.size -%}
     {%- assign first = tagged | first -%}
     {%- assign ex = first.excerpt | strip_html | normalize_whitespace -%}
-    <a class="tp-card" id="tag-{{ t | slugify }}" href="#t-{{ t | slugify }}">
+    {%- capture tg_url %}/tags/{{ t | slugify }}/{% endcapture -%}
+    {%- capture tg_key %}|{{ tg_url }}|{% endcapture -%}
+    <a class="tp-card" id="tag-{{ t | slugify }}" href="{% if tag_urls contains tg_key %}{{ tg_url | relative_url }}{% else %}#t-{{ t | slugify }}{% endif %}">
       <h2 class="tp-name">{{ t }}</h2>
       <p class="tp-desc">
         {%- if ex != "" -%}{{ ex | truncatewords: 22 }}
