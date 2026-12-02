@@ -1,6 +1,9 @@
 ---
 title: "A Quranic Variant That Makes Differences"
 date: 2026-10-13
+excerpt: "Quran 37:12 has two accepted readings that disagree about who is astonished. How the variant arose and why the difference matters."
+tags: ["Quran", "Qira’at", "Quran 37:12", "Islamic Dilemma", "Quranic Variants"]
+series: "A Quranic Variant That Makes Differences"
 redirect_from:
   - "/articles/islamic dilemma/2026-10-13-a-quranic-variant (1).html"
 ---
