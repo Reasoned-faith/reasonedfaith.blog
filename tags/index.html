@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Tags
-excerpt: Browse every topic covered on Reasoned Faith.
+excerpt: Browse every topic covered on Reasoned Faith and jump straight to the articles on each one.
 ---
 {% include data.html %}
 {%- assign all_tags = "" -%}
@@ -10,7 +10,7 @@ excerpt: Browse every topic covered on Reasoned Faith.
 <div class="tagpage2">
   <div class="tp-head">
     <h1>Tags</h1>
-  </div> 
+  </div>
 
   <div class="tp-grid">
   {%- for t in taglist -%}
@@ -19,7 +19,7 @@ excerpt: Browse every topic covered on Reasoned Faith.
     {%- assign n = tagged.size -%}
     {%- assign first = tagged | first -%}
     {%- assign ex = first.excerpt | strip_html | normalize_whitespace -%}
-    <a class="tp-card" id="tag-{{ t | slugify }}" href="{{ '/' | relative_url }}?q={{ t | uri_escape }}">
+    <a class="tp-card" id="tag-{{ t | slugify }}" href="#t-{{ t | slugify }}">
       <h2 class="tp-name">{{ t }}</h2>
       <p class="tp-desc">
         {%- if ex != "" -%}{{ ex | truncatewords: 22 }}
@@ -31,6 +31,23 @@ excerpt: Browse every topic covered on Reasoned Faith.
     {%- endif -%}
   {%- else %}
     <p class="cp-empty">No tags yet. Add <code>tags: [Trinity, Genesis]</code> to the top of an article.</p>
+  {%- endfor %}
+  </div>
+
+  {%- comment -%} Crawlable list of articles under every tag (the cards above jump here). {%- endcomment %}
+  <div class="ap tagpage" style="margin-top:48px">
+  {%- for t in taglist -%}
+    {%- if t != "" -%}
+    {%- assign tagged = arts | where_exp: "a", "a.tags contains t" %}
+    <section class="tag-group" id="t-{{ t | slugify }}" style="scroll-margin-top:130px">
+      <h3>{{ t }} <span>{{ tagged.size }}</span></h3>
+      <ul class="tag-list">
+        {%- for a in tagged %}
+        <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif -%}
   {%- endfor %}
   </div>
 </div>
