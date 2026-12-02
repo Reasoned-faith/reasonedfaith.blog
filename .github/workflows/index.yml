@@ -1,7 +1,9 @@
 name: IndexNow
 
+# Tells Bing, Yandex, Naver and Seznam about NEW or CHANGED pages only.
+# (Google does not support IndexNow: use Search Console sitemap + URL Inspection for Google.)
 on:
-  workflow_dispatch:        # lets you run it by hand: Actions > IndexNow > Run workflow
+  workflow_dispatch:        # Actions > IndexNow > Run workflow  (submits every URL once)
   push:
     branches: [main]
 
@@ -9,23 +11,59 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Wait for GitHub Pages to deploy
-        run: sleep 120
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Download sitemap
+      - name: Work out which URLs changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
         run: |
-          curl -fsS --retry 5 --retry-delay 10 https://reasonedfaith.blog/sitemap.xml -o sitemap.xml
-          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' > urls.txt
-          echo "Found $(wc -l < urls.txt) URLs"
-          test -s urls.txt
+          HOST="https://reasonedfaith.blog"
+          : > urls.txt
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "Manual run: waiting for sitemap, submitting everything"
+            sleep 60
+            curl -fsS --retry 5 --retry-delay 10 "$HOST/sitemap.xml" -o sitemap.xml
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' > urls.txt
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
+            git diff --name-only --diff-filter=AM "$BEFORE" HEAD > changed.txt || git diff --name-only --diff-filter=AM HEAD~1 HEAD > changed.txt
+            echo "Changed files:"; cat changed.txt
+            # _articles/genesis/my-post.md  ->  https://host/articles/genesis/my-post/
+            grep '^_articles/.*\.md$' changed.txt | sed -E "s#^_articles/(.*)\.md\$#$HOST/articles/\1/#" > urls.txt || true
+            if [ -s urls.txt ]; then
+              # listing pages change whenever an article is added or edited
+              echo "$HOST/" >> urls.txt
+              echo "$HOST/articles/" >> urls.txt
+              echo "$HOST/tags/" >> urls.txt
+            fi
+            # edited standalone pages (about, contact, category index files ...)
+            grep -E '^(about|contact|disclaimer|tags|articles/.*)/index\.html$' changed.txt \
+              | sed -E "s#/index\.html\$#/#; s#^#$HOST/#" >> urls.txt || true
+            sort -u urls.txt -o urls.txt
+          fi
+          echo "URLs to submit: $(wc -l < urls.txt)"; cat urls.txt
+
+      - name: Wait for GitHub Pages to deploy
+        run: |
+          if [ -s urls.txt ]; then sleep 150; fi
 
       - name: Check key file is live
         run: |
+          [ -s urls.txt ] || { echo "Nothing to submit"; exit 0; }
           KEY=7dabbf50daa4c6cce23d0689630ecf45
-          test "$(curl -fsS https://reasonedfaith.blog/$KEY.txt | tr -d '[:space:]')" = "$KEY"
+          for i in 1 2 3 4 5 6; do
+            if [ "$(curl -fsS https://reasonedfaith.blog/$KEY.txt | tr -d '[:space:]')" = "$KEY" ]; then echo "Key file OK"; exit 0; fi
+            echo "Key not live yet, retrying in 30s"; sleep 30
+          done
+          echo "Key file never became reachable"; exit 1
 
       - name: Submit URLs to IndexNow
         run: |
+          [ -s urls.txt ] || { echo "Nothing to submit"; exit 0; }
           python3 - <<'PY'
           import json, urllib.request, urllib.error
           HOST = "reasonedfaith.blog"
