@@ -44,7 +44,7 @@ layout: default
   </div>
   <h1>{{ page.title }}</h1>
   {%- assign rt_min = content | strip_html | number_of_words | divided_by: 220 | plus: 1 -%}
-  <div class="ap-meta">{{ page.author | default: site.author }}{% if page.date %} · {{ page.date | date: "%-d %B %Y" }}{% endif %}{% if page.updated %} · Updated {{ page.updated | date: "%-d %B %Y" }}{% endif %} · {{ rt_min }} min read</div>
+  <div class="ap-meta">{{ page.author | default: site.author_full }}{% if page.date %} · {{ page.date | date: "%-d %B %Y" }}{% endif %}{% if page.updated %} · Updated {{ page.updated | date: "%-d %B %Y" }}{% endif %} · {{ rt_min }} min read</div>
   {% if page.excerpt %}<p class="ap-lead">{{ page.excerpt }}</p>{% endif %}
   {%- if page.series -%}
   {%- assign ser = arts | where: "series", page.series | sort: "date" -%}
