@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {%- assign seo_t = page.seo_title | default: page.title -%}
 {%- assign full_t = seo_t | append: ' — ' | append: site.title -%}
+{%- assign meta_raw = page.excerpt | default: page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- assign og_img = page.image | default: '/assets/img/social-card.png' | absolute_url -%}
 <title>{% if page.url == '/' %}{{ site.site_name }} | Apologetics{% elsif seo_t %}{% if full_t.size <= 65 %}{{ full_t }}{% else %}{{ seo_t | truncate: 65 }}{% endif %}{% else %}{{ site.title }}{% endif %}</title>
-<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
+<meta name="description" content="{{ meta_raw | escape }}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.site_name }}">
 <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ page.title | escape }}{% else %}{{ site.title }}{% endif %}">
-<meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
+<meta property="og:description" content="{{ meta_raw | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:type" content="{% if page.collection == 'articles' %}article{% else %}website{% endif %}">
-<meta property="og:image" content="{{ '/assets/img/social-card.png' | absolute_url }}">
+<meta property="og:image" content="{{ og_img }}">
+{%- unless page.image %}
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{%- endunless %}
 <meta property="og:image:alt" content="Reasoned Faith: Christian apologetics, biblical theology and Islamic critique">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="{{ '/assets/img/social-card.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ og_img }}">
 <meta name="twitter:title" content="{% if page.title and page.url != '/' %}{{ page.title | escape }}{% else %}{{ site.title }}{% endif %}">
-<meta name="twitter:description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
+<meta name="twitter:description" content="{{ meta_raw | escape }}">
 <meta property="og:locale" content="en_US">
 <meta name="author" content="{{ page.author | default: site.author | escape }}">
 {%- if page.collection == 'articles' %}
@@ -48,24 +53,40 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": {{ page.title | jsonify }},
-  "description": {{ page.excerpt | strip_html | jsonify }},
-  "author": { "@type": "Person", "name": {{ page.author | default: site.author | jsonify }} },
+  "description": {{ meta_raw | jsonify }},
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": {{ page.author | default: site.author | jsonify }}, "url": "{{ '/about/' | absolute_url }}" },
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "dateModified": "{{ page.updated | default: page.date | date_to_xmlschema }}",
-  "image": "{{ '/assets/img/social-card.png' | absolute_url }}",
-  "publisher": { "@type": "Organization", "name": {{ site.site_name | jsonify }} },
-  "mainEntityOfPage": "{{ page.url | absolute_url }}"
+  "image": ["{{ og_img }}"],
+  "publisher": { "@type": "Organization", "name": {{ site.site_name | jsonify }}, "url": "{{ site.url }}/", "logo": { "@type": "ImageObject", "url": "{{ '/icon-512.png' | absolute_url }}", "width": 512, "height": 512 } },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page.url | absolute_url }}" }
 }
 </script>
 {% elsif page.url == '/' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": {{ site.site_name | jsonify }},
-  "alternateName": ["Reasoned Faith", "ReasonedFaith"],
-  "url": "{{ site.url }}/",
-  "description": {{ site.description | jsonify }}
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "name": {{ site.site_name | jsonify }},
+      "alternateName": ["Reasoned Faith", "ReasonedFaith"],
+      "url": "{{ site.url }}/",
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "en",
+      "publisher": { "@id": "{{ site.url }}/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ site.url }}/#org",
+      "name": {{ site.site_name | jsonify }},
+      "url": "{{ site.url }}/",
+      "logo": { "@type": "ImageObject", "url": "{{ '/icon-512.png' | absolute_url }}", "width": 512, "height": 512 },
+      "founder": { "@type": "Person", "name": {{ site.author | jsonify }}, "url": "{{ '/about/' | absolute_url }}" }
+    }
+  ]
 }
 </script>
 {% endif %}
@@ -75,12 +96,12 @@
 {% include data.html %}
 <header>
   <div class="wrap bar">
-    {% if page.url == '/' %}<h1 style="margin:0;font:inherit;display:flex">{% endif %}
+    {% if page.url == '/' %}<div style="margin:0;font:inherit;display:flex">{% endif %}
     <a href="{{ '/' | relative_url }}" class="logo" aria-label="{{ site.title }} home">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><path d="M20 7v26M12 15h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M8 33c4-3 8-3 12 0 4-3 8-3 12 0" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg>
       <span>{{ site.title }}</span>
     </a>
-    {% if page.url == '/' %}</h1>{% endif %}
+    {% if page.url == '/' %}</div>{% endif %}
     <nav id="nav" aria-label="Main">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="on"{% endif %}>Home</a>
       <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} class="on"{% endif %}>Tags</a>
