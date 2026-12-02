@@ -6,7 +6,7 @@ excerpt: Why Reasoned Faith exists, what it covers, and where to start reading. 
 <div class="ap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / About</nav>
   <h1 style="font-family:var(--serif)">About Reasoned Faith</h1>
-  <p class="ap-lead">Hello, I’m {{ site.author }}. This site is where I put in writing what I have studied about the Christian faith, and how it answers the hard questions people ask.</p>
+  <p class="ap-lead">Hello, I’m {{ site.author_full }}. This site is where I put in writing what I have studied about the Christian faith, and how it answers the hard questions people ask.</p>
 
   <h2>Why this site exists</h2>
   <p>Questions about God, Jesus, the Bible and other religions deserve serious answers, not slogans. Reasoned Faith exists to give those answers in writing: carefully researched, clearly explained, and open to checking.</p>
@@ -34,6 +34,14 @@ excerpt: Why Reasoned Faith exists, what it covers, and where to start reading. 
  
   <h2>A word to readers of other faiths</h2>
   <p>Some of these subjects are sensitive. I criticise ideas and sources, not people. You are welcome here, and you are welcome to disagree and tell me where you think I am mistaken.</p>
+
+  {% if site.author_links.size > 0 %}
+  <h2>Elsewhere</h2>
+  <ul>
+    {% for l in site.author_links %}<li><a rel="me noopener" href="{{ l }}">{{ l | replace: 'https://www.', '' | replace: 'https://', '' | split: '/' | first }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
 
   <h2>Get in touch</h2>
   <p>Questions, corrections, or an idea for a future article? Please <a href="{{ '/contact/' | relative_url }}">contact me</a>.</p>
