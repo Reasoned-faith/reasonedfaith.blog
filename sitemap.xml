@@ -7,10 +7,20 @@ sitemap: false
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.pages -%}
-{%- unless p.url contains '.' or p.sitemap == false %}
+{%- assign sm_skip = false -%}
+  {%- if p.layout == 'tag' -%}
+    {%- assign sm_tag = p.tag -%}
+    {%- assign sm_tn = site.articles | where_exp: "a", "a.tags contains sm_tag" -%}
+    {%- assign sm_min = site.tag_min_articles | default: 2 -%}
+    {%- if sm_tn.size < sm_min -%}{%- assign sm_skip = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- unless p.url contains '.' or p.sitemap == false or sm_skip %}
   {%- assign lm = "" -%}
   {%- if p.url == '/' or p.url == '/articles/' or p.url == '/tags/' -%}
     {%- assign lm = newest.updated | default: newest.date | date_to_xmlschema -%}
+  {%- elsif p.layout == 'tag' -%}
+    {%- assign lm_a = arts | where_exp: "a", "a.tags contains sm_tag" | first -%}
+    {%- if lm_a -%}{%- assign lm = lm_a.updated | default: lm_a.date | date_to_xmlschema -%}{%- endif -%}
   {%- elsif p.layout == 'category' -%}
     {%- assign cm_pp = p.path | split: "/" -%}
     {%- assign cm_pre = "_articles/" | append: cm_pp[1] | append: "/" -%}
