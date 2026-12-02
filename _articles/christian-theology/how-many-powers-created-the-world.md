@@ -2,6 +2,8 @@
 title: "How Many Powers Created the World?"
 author: "Anthony William"
 date: 2026-08-13
+excerpt: "How the rabbis answered the “two powers in heaven” heresy, following Alan Segal’s study of the traditions of R. Simlai and R. Yohanan."
+tags: ["Two Powers in Heaven", "Alan Segal", "Rabbinic Judaism", "Deity of Christ"]
 redirect_from:
   - "/articles/christian theology/2026-08-13-how-many-powers-created-the-world.html"
   - "/articles/christian theology/how-many-powers-created-the-world.html"
