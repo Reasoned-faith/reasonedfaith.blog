@@ -2,6 +2,7 @@
 title: "Genesis According to History — PT 1"
 author: Anthony William
 date: 2026-10-22
+series: "Genesis According to History"
 excerpt: "Genesis is a unified book of origins. Its title, its authorship, its outline and its use of the word toledot all point to one guiding mind: Moses working from older family records."
 tags: ["Genesis", "Moses", "Authorship", "Toledot", "Covenant", "Old Testament Introduction", "Documentary Hypothesis"]
 redirect_from:
