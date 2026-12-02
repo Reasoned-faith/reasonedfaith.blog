@@ -1,6 +1,8 @@
 ---
 title: "Fallen Angels, False Gods and the Nations"
 date: 2026-10-10
+tags: ["Fallen Angels", "Gods of the Nations", "Biblical Theology", "Christian Theology"]
+series: "Cain, Fallen Angels and the Gods of the Nations"
 excerpt: "A study of the nations and their gods: the textual and interpretive evidence from Scripture, the early Jewish and Christian explanations, the history of Zeus and Odin, and the biblical response in Christ."
 redirect_from:
   - "/articles/christian theology/2026-10-10-fallen-angels-and-the-gods-of-the-nations-part-four.html"
