@@ -1,7 +1,16 @@
 title: Reasoned Faith
-site_name: "Reasoned Faith-Anthony William Theology"
+site_name: "Reasoned Faith"
 description: Islamic critique, Christian apologetics, biblical theology, doctrinal studies, and in-depth research by Anthony William.
 author: Anthony William
+# CHANGE THIS to your fuller name (middle name or initial) and keep it identical everywhere.
+author_full: "Anthony William"
+# Your real profile links. While the list is empty ([]), nothing is written to the structured data.
+# To switch it on: delete the [] and use the format below, e.g.
+# author_links:
+#   - "https://www.facebook.com/your-profile"
+#   - "https://www.linkedin.com/in/your-profile"
+#   - "https://x.com/your-handle"
+author_links: []
 whatsapp: "255703338311"
 email: anthonywilliam8311@gmail.com
 verse_text: "Be ready always to give an answer to every man that asketh you a reason of the hope that is in you with meekness and fear."
