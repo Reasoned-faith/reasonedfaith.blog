@@ -1,6 +1,8 @@
 ---
 title: "Seth, Nimrod and the Tower of Babel"
 date: 2026-09-26
+tags: ["Nimrod", "Tower of Babel", "Genesis", "Fallen Angels", "Biblical Theology"]
+series: "Cain, Fallen Angels and the Gods of the Nations"
 excerpt: "A study of Seth's line, the table of nations, Nimrod and the question of spiritual influence, and the Babel narrative with its Mesopotamian background."
 redirect_from:
   - "/articles/christian theology/2026-09-26-seth-nimrod-and-the-tower-of-babel-part-three.html"
