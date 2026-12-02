@@ -2,6 +2,8 @@
 title: "The Deity of Christ in Daniel 7"
 author: "Anthony William"
 date: 2026-08-25
+excerpt: "Daniel 7 shows the Ancient of Days and one like a son of man. How Jewish interpreters read the vision, and what it means for the deity of Christ."
+tags: ["Daniel 7", "Deity of Christ", "Son of Man", "Jesus Christ", "Messianic Prophecy"]
 redirect_from:
   - "/articles/christian theology/2026-08-25-THE-DEITY-OF-CHRIST-IN-DANIEL-7.html"
   - "/articles/christian theology/the-deity-of-christ-in-daniel-7.html"
