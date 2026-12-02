@@ -71,7 +71,11 @@ layout: default
   {%- endif %}
   {%- if page.tags and page.tags.size > 0 %}
   <p class="art-tags"><b>Tags:</b>
-    {%- for t in page.tags %} <a href="{{ '/tags/' | relative_url }}#t-{{ t | slugify }}">{{ t }}</a>{% endfor %}
+    {%- for t in page.tags %}
+      {%- capture t_url %}/tags/{{ t | slugify }}/{% endcapture -%}
+      {%- capture t_key %}|{{ t_url }}|{% endcapture -%}
+      {%- if tag_urls contains t_key %} <a href="{{ t_url | relative_url }}">{{ t }}</a>{% else %} <a href="{{ '/tags/' | relative_url }}#t-{{ t | slugify }}">{{ t }}</a>{% endif -%}
+    {%- endfor %}
   </p>
   {%- endif %}
 </article>
