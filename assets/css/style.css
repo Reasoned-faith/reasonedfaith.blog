@@ -545,3 +545,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .art-tags a{display:inline-block;margin:4px 6px 0 0;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none}
 .art-tags a:hover,.art-tags a:focus-visible{border-color:var(--accent);color:var(--accent)}
 @media (max-width:640px){.series-nav{flex-direction:column}.series-nav .sn-next{text-align:left}}
+
+/* ---------- Contact page ---------- */
+.contactpage .contact-icons{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.contactpage .contact-icon{display:grid;place-items:center;width:60px;height:60px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--accent);text-decoration:none;transition:transform .15s ease,border-color .2s,background .2s}
+.contactpage .contact-icon svg{width:28px;height:28px}
+.contactpage .contact-icon:hover,.contactpage .contact-icon:focus-visible{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
