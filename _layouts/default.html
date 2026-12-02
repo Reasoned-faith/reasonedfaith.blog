@@ -9,7 +9,14 @@
 {%- assign og_img = page.image | default: '/assets/img/social-card.png' | absolute_url -%}
 <title>{% if page.url == '/' %}Reasoned Faith: Christian Apologetics &amp; Biblical Theology | reasonedfaith.blog{% elsif seo_t %}{% if full_t.size <= 65 %}{{ full_t }}{% else %}{{ seo_t | truncate: 65 }}{% endif %}{% else %}{{ site.title }}{% endif %}</title>
 <meta name="description" content="{{ meta_raw | escape }}">
-<meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">
+{%- assign rb_noindex = page.noindex -%}
+{%- if page.layout == 'tag' and page.tag -%}
+  {%- assign rb_tag = page.tag -%}
+  {%- assign rb_n = site.articles | where_exp: "a", "a.tags contains rb_tag" -%}
+  {%- assign rb_min = site.tag_min_articles | default: 2 -%}
+  {%- if rb_n.size < rb_min -%}{%- assign rb_noindex = true -%}{%- endif -%}
+{%- endif -%}
+<meta name="robots" content="{% if rb_noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.site_name }}">
 <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ page.title | escape }}{% else %}{{ site.title }}{% endif %}">
@@ -48,10 +55,16 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="alternate" type="application/atom+xml" href="{{ '/feed/articles.xml' | relative_url }}" title="{{ site.title }}">
 {% if page.collection == 'articles' %}
+{%- assign sc_pt = page.relative_path | split: "/" -%}
+{%- capture sc_sec %}{% include catname.html cat=sc_pt[1] sub="" %}{% endcapture -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "BlogPosting",
+  "url": "{{ page.url | absolute_url }}",
+  "articleSection": {{ sc_sec | strip | jsonify }},{% if page.tags and page.tags.size > 0 %}
+  "keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}{% if page.series %}
+  "isPartOf": { "@type": "CreativeWorkSeries", "name": {{ page.series | jsonify }} },{% endif %}
   "headline": {{ page.title | jsonify }},
   "description": {{ meta_raw | jsonify }},
   "inLanguage": "en",
