@@ -1,6 +1,7 @@
 ---
 title: "Did Jesus Claim to Be God?"
 date: 2026-09-21
+tags: ["Deity of Christ", "Jesus Christ", "Christian Apologetics", "Christology"]
 excerpt: "A Jewish, Christian and historical look at what Jesus said about himself and how the earliest Christians understood him."
 redirect_from:
   - "/articles/bible study/did-jesus-claim-to-be-god.html"
