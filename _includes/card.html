@@ -10,6 +10,6 @@
     <span class="tag">{{ c_cname | strip }}</span>
     <h3>{{ c_art.title }}</h3>
     <p>{{ c_art.excerpt | strip_html }}</p>
-    <div class="meta">{{ c_art.author | default: site.author }}{% if c_art.date %} · {{ c_art.date | date: "%-d %b %Y" }}{% endif %} · {{ c_mins }} min read</div>
+    <div class="meta">{{ c_art.author | default: site.author_full }}{% if c_art.date %} · {{ c_art.date | date: "%-d %b %Y" }}{% endif %} · {{ c_mins }} min read</div>
   </div>
 </a>
