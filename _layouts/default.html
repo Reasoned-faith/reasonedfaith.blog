@@ -56,7 +56,8 @@
 <link rel="alternate" type="application/atom+xml" href="{{ '/feed/articles.xml' | relative_url }}" title="{{ site.title }}">
 {% if page.collection == 'articles' %}
 {%- assign sc_pt = page.relative_path | split: "/" -%}
-{%- capture sc_sec %}{% include catname.html cat=sc_pt[1] sub="" %}{% endcapture -%}
+{%- assign sc_cat = sc_pt[1] -%}
+{%- capture sc_sec %}{% include catname.html cat=sc_cat sub="" %}{% endcapture -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
