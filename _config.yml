@@ -46,8 +46,12 @@ plugins:
   - jekyll-sitemap         # fallback; your own sitemap.xml overrides it
   - jekyll-feed
   - jekyll-redirect-from
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
 
-exclude: [README.md, HOW-TO-POST-ARTICLES.md, Gemfile, Gemfile.lock, _templates]
+exclude: [README.md, HOW-TO-POST-ARTICLES.md, Gemfile, Gemfile.lock, _templates, scripts, vendor, node_modules]
 
 feed:
   collections:
