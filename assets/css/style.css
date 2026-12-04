@@ -551,3 +551,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .contactpage .contact-icon{display:grid;place-items:center;width:60px;height:60px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--accent);text-decoration:none;transition:transform .15s ease,border-color .2s,background .2s}
 .contactpage .contact-icon svg{width:28px;height:28px}
 .contactpage .contact-icon:hover,.contactpage .contact-icon:focus-visible{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
