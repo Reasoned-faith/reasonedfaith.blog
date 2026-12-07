@@ -1,3 +1,4 @@
+
 /* Reasoned Faith — theme, menu, share panel, "more articles", daily verse. No libraries needed. */
 (function () {
   var d = document, root = d.documentElement;
@@ -16,10 +17,14 @@
   };
 
   /* Mobile menu (search lives in assets/js/search.js) */
-  $("#mb").onclick = function () { $("#nav").classList.toggle("open"); };
+  var menuButton = $("#mb"), nav = $("#nav");
+  if (menuButton && nav) menuButton.onclick = function () {
+    var opened = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", opened ? "true" : "false");
+  };
   /* Close the mobile menu when a link inside it is tapped */
   $$("#nav a").forEach(function (a) {
-    a.addEventListener("click", function () { $("#nav").classList.remove("open"); });
+    a.addEventListener("click", function () { if (nav) nav.classList.remove("open"); if (menuButton) menuButton.setAttribute("aria-expanded", "false"); });
   });
 
   /* Share panel on article pages */
