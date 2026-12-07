@@ -1,10 +1,8 @@
-
 ---
 layout: default
 ---
 {% include data.html %}
 {%- assign pt = page.relative_path | split: "/" -%}
-{%- assign rpre = "_articles/" | append: pt[1] | append: "/" -%}
 {%- assign cat = pt[1] -%}
 {%- assign sub = "" -%}
 {%- if pt.size > 3 -%}{%- assign sub = pt[2] -%}{%- endif -%}
@@ -49,8 +47,8 @@ layout: default
   <div class="ap-meta">{{ page.author | default: site.author_full }}{% if page.date %} · {{ page.date | date: "%-d %B %Y" }}{% endif %}{% if page.updated %} · Updated {{ page.updated | date: "%-d %B %Y" }}{% endif %} · {{ rt_min }} min read</div>
   {% if page.excerpt %}<p class="ap-lead">{{ page.excerpt }}</p>{% endif %}
   {% if page.key_takeaways and page.key_takeaways.size > 0 %}
-  <section aria-labelledby="key-takeaways-title">
-    <h2 id="key-takeaways-title">Key takeaways</h2>
+  <section class="takeaways" aria-labelledby="key-takeaways-title">
+    <h2 id="key-takeaways-title" class="tk-title">Key takeaways</h2>
     <ul>
       {% for takeaway in page.key_takeaways %}<li>{{ takeaway | markdownify }}</li>{% endfor %}
     </ul>
@@ -139,7 +137,7 @@ layout: default
 (function(){
   var box=document.getElementById("toc"),art=document.querySelector("article.prose");
   if(box&&art){
-    var hs=[].slice.call(art.querySelectorAll("h2")).filter(function(h){return !h.closest(".sharepanel,.author-box,.sec-head");});
+    var hs=[].slice.call(art.querySelectorAll("h2")).filter(function(h){return !h.closest(".sharepanel,.author-box,.sec-head,.takeaways");});
     if(hs.length>=4){
       var t=document.createElement("b");t.textContent="Contents";
       var ol=document.createElement("ol");
