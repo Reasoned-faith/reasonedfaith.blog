@@ -67,8 +67,16 @@ for f in files:
         titles[t] = rel
     if re.search(r'^author\s*:', fm, re.M):
         warns.append('%s: has "author:" - remove it to use author_full from _config.yml' % rel)
-    for t in read_tags(fm):
+    tg = read_tags(fm)
+    for t in tg:
         spell.setdefault(slugify(t), set()).add(t)
+    if len(tg) > 6:
+        warns.append('%s: %d tags - keep to 6 or fewer (tags used once are noindexed and add nothing)' % (rel, len(tg)))
+    body = text[len(fm) + 8:] if fm else text
+    if not re.search(r'(/articles/[a-z0-9/-]+/)', body):
+        warns.append('%s: no link to another article - add 3-5 internal links' % rel)
+    if not re.search(r'(?im)^(#{2,3}\s*|<h[23][^>]*>\s*)(sources|references|bibliography|notes)', body):
+        warns.append('%s: no Sources/References section' % rel)
     # every folder needs its category page
     folder = os.path.relpath(os.path.dirname(f), os.path.join(ROOT, '_articles'))
     if folder != '.' and not os.path.exists(os.path.join(ROOT, 'articles', folder, 'index.html')):
