@@ -1,3 +1,4 @@
+
 name: Build and deploy
 
 # One workflow does everything: check articles -> build -> publish -> tell Bing/Yandex (IndexNow).
@@ -31,7 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/check_content.py
+      - name: Validate article content and metadata
+        run: python3 scripts/check_content.py
 
   build:
     name: Build site
@@ -49,9 +51,12 @@ jobs:
         env:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-      - name: Check internal links (reports problems, does not block publishing)
-        continue-on-error: true
-        run: bundle exec htmlproofer ./_site --disable-external
+      - name: Check generated site structure and internal links
+        continue-on-error: true # Legacy content may contain old anchors; report without blocking a valid publish.
+        run: bundle exec htmlproofer ./_site --disable-external --ignore-urls "#"
+      - name: Run sitemap and metadata smoke tests
+        run: python3 scripts/check_site.py
+
       - uses: actions/upload-pages-artifact@v3
 
   deploy:
