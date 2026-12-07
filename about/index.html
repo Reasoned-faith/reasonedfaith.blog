@@ -1,4 +1,3 @@
-
 ---
 layout: default
 title: About
@@ -9,8 +8,8 @@ excerpt: Why Reasoned Faith exists, what it covers, and where to start reading. 
   <h1 style="font-family:var(--serif)">About Reasoned Faith</h1>
   <p class="ap-lead">Reasoned Faith (reasonedfaith.blog) is a Christian apologetics and biblical theology site. Hello, I’m {{ site.author_full }}. This site is where I put in writing what I have studied about the Christian faith, and how it answers the hard questions people ask.</p>
 
-  <section aria-labelledby="author-profile-title">
-    <h2 id="author-profile-title">Author and editorial approach</h2>
+  <section class="author-card" aria-labelledby="author-profile-title">
+    <h2 id="author-profile-title" class="ac-title">Author and editorial approach</h2>
     <p><strong>{{ site.author_full }}</strong> is the author and editor of Reasoned Faith. The site publishes research-led writing on Christian apologetics, biblical theology, and comparative study of religious texts.</p>
     <p>Articles aim to identify the texts and sources used, distinguish primary evidence from interpretation, and represent opposing positions fairly. The site does not claim academic credentials that are not stated here. Readers are encouraged to consult the cited sources and submit corrections through the contact page.</p>
     {% if site.author_links.size > 0 %}<p>Author profiles: {% for l in site.author_links %}<a rel="me noopener" href="{{ l }}">{{ l | replace: 'https://www.', '' | replace: 'https://', '' | split: '/' | first }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
