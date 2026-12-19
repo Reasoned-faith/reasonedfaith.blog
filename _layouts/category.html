@@ -6,6 +6,10 @@ layout: default
   It reads the category from the file's own location, e.g. articles/islamic-dilemma/index.html
   (or articles/christian-theology/trinity/index.html), so the small index.html you add per category
   only needs:   layout: category   and a  title:
+
+  New: a sub-category page can have  library_key: christology  and then lists every article
+  whose front matter has  library: [christology, ...]  (wherever the file lives).
+  A category page can have  show_sub_cards: true  to show its sub-categories as description cards.
 {%- endcomment -%}
 {% include data.html %}
 {%- assign cp_pp = page.path | split: "/" -%}
@@ -16,6 +20,10 @@ layout: default
 {%- assign cp_pre = "_articles/" | append: cp_cat | append: "/" -%}
 {%- if cp_sub != "" -%}{%- assign cp_pre = cp_pre | append: cp_sub | append: "/" -%}{%- endif -%}
 {%- assign cp_list = arts | where_exp: "a", "a.relative_path contains cp_pre" -%}
+{%- if page.library_key -%}
+  {%- assign cp_lk = page.library_key -%}
+  {%- assign cp_list = arts | where_exp: "a", "a.library contains cp_lk" -%}
+{%- endif -%}
 <div class="layout"><div class="col-main">
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="{{ '/' | relative_url }}">Home</a> /
@@ -29,7 +37,7 @@ layout: default
     {%- assign cp_subs = allcats | where_exp: "s", "s.path contains cp_subpre" -%}
     {%- assign cp_has_subs = false -%}
     {%- for s in cp_subs -%}{%- assign cp_sp = s.path | split: "/" -%}{%- if cp_sp.size == 4 -%}{%- assign cp_has_subs = true -%}{%- endif -%}{%- endfor -%}
-    {%- if cp_has_subs %}
+    {%- if cp_has_subs and page.show_sub_cards != true %}
   <div class="cp-subs">
     <a class="chip on" href="{{ page.url | relative_url }}">All</a>
       {%- for s in cp_subs -%}
@@ -42,8 +50,36 @@ layout: default
       {%- endfor %}
   </div>
     {%- endif -%}
+    {%- if cp_has_subs and page.show_sub_cards == true %}
+  <div class="lib-grid">
+      {%- for s in cp_subs -%}
+        {%- assign cp_sp = s.path | split: "/" -%}
+        {%- if cp_sp.size == 4 -%}
+          {%- assign cp_skey = cp_sp[2] -%}
+          {%- assign cp_slk = s.library_key | default: cp_skey -%}
+          {%- assign cp_sn = arts | where_exp: "a", "a.library contains cp_slk" -%}
+    <a class="lib-card" href="{{ s.url | relative_url }}">
+      <h2>{{ s.title }}</h2>
+      <p>{{ s.description }}</p>
+      <span class="lib-count">{{ cp_sn.size }} {% if cp_sn.size == 1 %}article{% else %}articles{% endif %}</span>
+    </a>
+        {%- endif -%}
+      {%- endfor %}
+  </div>
+  <p class="cp-desc" style="margin-top:22px">Looking for a verse? Use the <a href="{{ '/scripture-index/' | relative_url }}"><b>Scripture Index</b></a>.</p>
+  <style>
+    .lib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 0}
+    .lib-card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--surface);border-radius:14px;transition:border-color .2s,background .2s}
+    .lib-card:hover,.lib-card:focus-visible{border-color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+    .lib-card h2{margin:0;font-family:var(--serif);font-size:1.4rem;line-height:1.2}
+    .lib-card p{margin:0;color:var(--muted);font-size:.93rem}
+    .lib-count{margin-top:auto;padding-top:6px;font-size:.78rem;color:var(--muted)}
+    @media (max-width:640px){.lib-grid{grid-template-columns:1fr}}
+  </style>
+    {%- endif -%}
   {%- endif %}
 
+  {%- unless page.show_sub_cards == true %}
   <div class="grid" id="articles">
   {%- for a in cp_list %}
     {% include card.html art=a %}
@@ -57,6 +93,7 @@ layout: default
     </div>
   {%- endif %}
   </div>
+  {%- endunless %}
 </div><aside class="col-side">
 {% include main-categories.html %}
 </aside></div>
