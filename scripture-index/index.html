@@ -1,1 +1,74 @@
+---
+layout: default
+title: Scripture Index
+excerpt: Find the teaching and the articles connected to a Bible verse, listed in Bible order from Genesis to Revelation.
+---
+{% include data.html %}
+{%- assign si_groups = site.data.scripture | group_by: "book" -%}
+<div class="ap si">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / Scripture Index</nav>
+  <div class="sec-head"><h1>Scripture Index</h1></div>
+  <p class="cp-desc">Look up a verse to see what it teaches and which articles discuss it. Verses are listed in Bible order. See also the <a href="{{ '/articles/theological-library/' | relative_url }}">Theological Library</a>.</p>
 
+  <label class="si-label" for="si-q">Search by verse or teaching</label>
+  <input class="si-q" id="si-q" type="search" placeholder="For example: John 1:1, incarnation, Babel" autocomplete="off">
+  <p class="si-none" id="si-none" hidden>No verse matches that search.</p>
+
+  <p class="si-jump" id="si-jump">
+    {%- for g in si_groups %}<a href="#book-{{ g.name | slugify }}">{{ g.name }}</a>{% endfor %}
+  </p>
+
+  {%- for g in si_groups %}
+  <section class="si-group" id="book-{{ g.name | slugify }}">
+    <h2>{{ g.name }}</h2>
+    <ul class="si-list">
+    {%- for e in g.items %}
+      <li class="si-row" data-q="{{ e.ref | append: ' ' | append: e.topic | append: ' ' | append: e.book | downcase | escape }}">
+        <p class="si-head"><a class="si-ref" href="https://www.biblegateway.com/passage/?search={{ e.ref | url_encode }}&amp;version=ESV" target="_blank" rel="noopener">{{ e.ref }}</a> &ndash; <b>{{ e.topic }}</b></p>
+        <ul class="si-arts">
+        {%- for u in e.articles %}
+          {%- assign si_a = arts | where: "url", u | first -%}
+          {%- if si_a %}<li><a href="{{ si_a.url | relative_url }}">{{ si_a.title }}</a></li>{% endif -%}
+        {%- endfor %}
+        </ul>
+      </li>
+    {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>
+
+<style>
+.si .si-label{display:block;margin:6px 0 6px;font-size:.88rem;font-weight:600}
+.si .si-q{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
+.si .si-q:focus{outline:3px solid var(--accent);outline-offset:2px}
+.si .si-jump{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 8px;font-size:.88rem}
+.si .si-jump a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.si .si-group{padding:0;margin:26px 0 0;scroll-margin-top:90px}
+.si .si-group h2{margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.6rem}
+.si .si-list,.si .si-arts{list-style:none;margin:0;padding:0}
+.si .si-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.si .si-row:last-child{border-bottom:0}
+.si .si-head{margin:0 0 6px;font-size:1.05rem;line-height:1.45}
+.si .si-ref{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.si .si-arts li{padding:2px 0 2px 14px;border-left:2px solid var(--gold);margin:4px 0;font-size:.95rem}
+.si .si-arts a:hover{color:var(--accent);text-decoration:underline}
+.si .si-none{margin:18px 0;color:var(--muted)}
+.si [hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  var q=document.getElementById("si-q"),none=document.getElementById("si-none");
+  if(!q)return;
+  var rows=[].slice.call(document.querySelectorAll(".si-row")),groups=[].slice.call(document.querySelectorAll(".si-group"));
+  q.addEventListener("input",function(){
+    var t=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),shown=0;
+    rows.forEach(function(r){
+      var h=r.getAttribute("data-q")||"",ok=t.every(function(w){return h.indexOf(w)>-1;});
+      r.hidden=!ok;if(ok)shown++;
+    });
+    groups.forEach(function(g){g.hidden=!g.querySelector(".si-row:not([hidden])");});
+    none.hidden=shown>0;
+  });
+})();
+</script>
