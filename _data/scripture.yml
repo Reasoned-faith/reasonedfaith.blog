@@ -1,0 +1,167 @@
+# Scripture Index. Keep entries in Bible order (Genesis to Revelation).
+# ref      = the verse(s) shown and linked to Bible Gateway
+# book     = the book name (entries with the same book are grouped)
+# topic    = the teaching this verse supports
+# articles = clean addresses of articles on the site that discuss it
+- ref: "Genesis 1:1"
+  book: Genesis
+  topic: Creation Out of Nothing
+  articles:
+    - /articles/genesis/genesis-according-to-history-part-two/
+    - /articles/genesis/genesis-according-to-history-part-one/
+- ref: "Genesis 3:15"
+  book: Genesis
+  topic: The First Gospel (Protoevangelium)
+  articles:
+    - /articles/hinduism/nagas-in-hindu-tradition/
+    - /articles/christian-theology/cain-the-way-of-cain-part-one/
+- ref: "Genesis 4:7"
+  book: Genesis
+  topic: Cain's Choice and Responsibility for Sin
+  articles:
+    - /articles/christian-theology/cain-the-way-of-cain-part-one/
+- ref: "Genesis 6:1-4"
+  book: Genesis
+  topic: The Sons of God and the Nephilim
+  articles:
+    - /articles/christian-theology/cain-fallen-angels-and-the-flood-part-two/
+- ref: "Genesis 11:1-9"
+  book: Genesis
+  topic: The Tower of Babel
+  articles:
+    - /articles/christian-theology/seth-nimrod-and-the-tower-of-babel-part-three/
+    - /articles/genesis/archaeology-and-genesis/
+- ref: "Deuteronomy 32:8-9"
+  book: Deuteronomy
+  topic: The Nations and the Heavenly Powers
+  articles:
+    - /articles/christian-theology/fallen-angels-and-the-gods-of-the-nations-part-four/
+- ref: "Psalm 82"
+  book: Psalms
+  topic: The Divine Council
+  articles:
+    - /articles/christian-theology/fallen-angels-and-the-gods-of-the-nations-part-four/
+- ref: "Isaiah 7:14"
+  book: Isaiah
+  topic: The Virgin Birth
+  articles:
+    - /articles/christian-theology/isaiah-7-14-messianic-prophecy-and-the-virgin-birth/
+- ref: "Isaiah 9:6"
+  book: Isaiah
+  topic: The Messiah Is Called Mighty God
+  articles:
+    - /articles/christian-theology/deity-and-authority-of-jesus-christ/
+    - /articles/christian-theology/jehovahs-witnesses-on-christ-as-a-god/
+- ref: "Daniel 7:13-14"
+  book: Daniel
+  topic: The Son of Man and the Ancient of Days
+  articles:
+    - /articles/christian-theology/the-deity-of-christ-in-daniel-7/
+    - /articles/christian-theology/how-many-powers-created-the-world/
+- ref: "Matthew 4:1-11"
+  book: Matthew
+  topic: Christ Overcomes the Tempter
+  articles:
+    - /articles/islamic-dilemma/the-prophet-of-shirk-strikes-yet-again/
+- ref: "Luke 1:43"
+  book: Luke
+  topic: Mary, the Mother of My Lord
+  articles:
+    - /articles/bible-study/mary-as-the-mother-of-god/
+- ref: "Luke 24:39"
+  book: Luke
+  topic: The Bodily Resurrection of Christ
+  articles:
+    - /articles/christian-theology/trinity/the-incarnation-how-god-became-man/
+    - /articles/christian-theology/jehovahs-witnesses-on-christ-as-a-god/
+- ref: "John 1:1"
+  book: John
+  topic: The Divinity of Christ
+  articles:
+    - /articles/christian-theology/deity-and-authority-of-jesus-christ/
+    - /articles/bible-study/did-jesus-claim-to-be-god/
+    - /articles/christian-theology/jehovahs-witnesses-on-christ-as-a-god/
+- ref: "John 1:14"
+  book: John
+  topic: The Incarnation
+  articles:
+    - /articles/christian-theology/trinity/the-incarnation-how-god-became-man/
+    - /articles/christian-theology/trinity/one-person-two-natures-the-hypostatic-union/
+- ref: "John 8:58"
+  book: John
+  topic: "Before Abraham Was, I Am"
+  articles:
+    - /articles/bible-study/did-jesus-claim-to-be-god/
+    - /articles/christian-theology/deity-and-authority-of-jesus-christ/
+    - /articles/christian-theology/jehovahs-witnesses-on-christ-as-a-god/
+- ref: "John 10:30"
+  book: John
+  topic: The Unity of the Father and the Son
+  articles:
+    - /articles/christian-theology/trinity/one-person-two-natures-the-hypostatic-union/
+    - /articles/bible-study/did-jesus-claim-to-be-god/
+- ref: "John 14:28"
+  book: John
+  topic: "The Father Is Greater: Two Natures of Christ"
+  articles:
+    - /articles/christian-theology/trinity/one-person-two-natures-the-hypostatic-union/
+    - /articles/christian-theology/jehovahs-witnesses-on-christ-as-a-god/
+- ref: "John 20:28"
+  book: John
+  topic: "My Lord and My God"
+  articles:
+    - /articles/christian-theology/deity-and-authority-of-jesus-christ/
+    - /articles/bible-study/did-jesus-claim-to-be-god/
+- ref: "Acts 17:28"
+  book: Acts
+  topic: Paul and the Gods of the Greeks
+  articles:
+    - /articles/christian-theology/fallen-angels-and-the-gods-of-the-nations-part-four/
+- ref: "Romans 5:12-21"
+  book: Romans
+  topic: Adam and Christ
+  articles:
+    - /articles/genesis/genesis-according-to-history-part-four/
+- ref: "1 Corinthians 10:20"
+  book: 1 Corinthians
+  topic: Idolatry and Demons
+  articles:
+    - /articles/hinduism/nagas-in-hindu-tradition/
+    - /articles/christian-theology/fallen-angels-and-the-gods-of-the-nations-part-four/
+- ref: "Philippians 2:6-7"
+  book: Philippians
+  topic: The Son Took on Human Nature
+  articles:
+    - /articles/christian-theology/trinity/the-incarnation-how-god-became-man/
+- ref: "Colossians 1:15-17"
+  book: Colossians
+  topic: Christ the Creator
+  articles:
+    - /articles/christian-theology/jehovahs-witnesses-on-christ-as-a-god/
+    - /articles/christian-theology/deity-and-authority-of-jesus-christ/
+- ref: "Colossians 2:15"
+  book: Colossians
+  topic: Christ's Victory over the Powers
+  articles:
+    - /articles/christian-theology/fallen-angels-and-the-gods-of-the-nations-part-four/
+- ref: "Hebrews 2:17"
+  book: Hebrews
+  topic: Christ Made Like His Brothers
+  articles:
+    - /articles/christian-theology/trinity/the-incarnation-how-god-became-man/
+- ref: "1 John 3:8"
+  book: 1 John
+  topic: The Son Came to Destroy the Works of the Devil
+  articles:
+    - /articles/islamic-dilemma/the-prophet-of-shirk-strikes-yet-again/
+- ref: "1 John 4:1-3"
+  book: 1 John
+  topic: Testing the Spirits
+  articles:
+    - /articles/christian-theology/trinity/the-incarnation-how-god-became-man/
+    - /articles/islamic-dilemma/the-prophet-of-shirk-strikes-yet-again/
+- ref: "Revelation 12:9"
+  book: Revelation
+  topic: The Ancient Serpent
+  articles:
+    - /articles/hinduism/nagas-in-hindu-tradition/
