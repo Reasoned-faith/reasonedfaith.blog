@@ -1,4 +1,3 @@
----
 #!/usr/bin/env python3
 """Post-build smoke checks for the generated static site (run after `jekyll build`).
 
