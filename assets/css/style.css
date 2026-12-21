@@ -605,3 +605,250 @@ header .rfs-drop{--bg:#fff;--surface:#fff;--text:#14181f;--muted:#566;--line:#dd
 .who{text-align:center;padding-bottom:56px}
 .who p{max-width:60ch;margin:0 auto 24px}
 .site-footer{background:#0f1b2d;color:#fff;--text:#fff;--muted:#c5cede;--line:#2c3d59;--accent:#ffb547}
+
+/* ==========================================
+   REASONED FAITH — HOMEPAGE REDESIGN
+   ========================================== */
+
+:root {
+  --rf-navy: #0f1b2d;
+  --rf-navy-light: #1b2a42;
+  --rf-gold: #ffb547;
+  --rf-white: #ffffff;
+}
+
+/* HERO */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  overflow: hidden;
+  min-height: 570px;
+  padding: 75px 24px 30px;
+  text-align: center;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(15,27,45,.97),
+      rgba(27,42,66,.94),
+      rgba(91,58,28,.88)
+    );
+  color: white;
+}
+
+.hero-intro {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 0 35px;
+}
+
+.hero-intro h2 {
+  max-width: 850px;
+  margin: 15px auto;
+  color: white;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.hero-intro p:not(.eyebrow) {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  color: #dce4ef;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+
+.hero-intro .eyebrow {
+  color: var(--rf-gold);
+}
+
+.hero .slide {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  max-width: 750px;
+  min-height: 170px;
+  margin: auto;
+  padding: 25px 20px;
+  border-top: 1px solid #ffffff35;
+}
+
+.hero .slide h2 {
+  color: white;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.hero .slide p {
+  color: #dce4ef;
+}
+
+.hero .ctl {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+/* BUTTONS */
+
+.cta {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 5px;
+  background: var(--rf-gold);
+  color: var(--rf-navy);
+  font-weight: 800;
+  transition: .25s;
+}
+
+.cta:hover {
+  background: white;
+  color: var(--rf-navy);
+  transform: translateY(-2px);
+}
+
+/* SECTION HEADINGS */
+
+.block {
+  padding-top: 65px;
+}
+
+.block > h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 15px;
+}
+
+.section-intro {
+  max-width: 700px;
+  margin: 0 auto 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* TOPIC CARDS */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tile {
+  min-height: 190px;
+  padding: 25px;
+  justify-content: flex-end;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    145deg,
+    #1b3555,
+    #0f1b2d
+  );
+  transition: .25s;
+}
+
+.tile:nth-child(even) {
+  background: linear-gradient(
+    145deg,
+    #8a5a24,
+    #382410
+  );
+}
+
+.tile b {
+  color: white;
+  font-size: 1.6rem;
+}
+
+.tile span,
+.tile small {
+  color: #e2e7ee;
+}
+
+.tile:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+/* ARTICLES */
+
+#articles.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+#articles .card {
+  border-top: 4px solid var(--rf-gold);
+  border-radius: 8px;
+  transition: .25s;
+}
+
+#articles .card:hover {
+  transform: translateY(-5px);
+}
+
+/* ABOUT SECTION */
+
+.who {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto;
+  padding-bottom: 70px;
+}
+
+.who .eyebrow {
+  color: var(--gold);
+}
+
+.who p {
+  max-width: 700px;
+  margin: 0 auto 20px;
+  line-height: 1.85;
+}
+
+/* MOBILE */
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: 520px;
+    padding: 55px 18px 25px;
+  }
+
+  .hero-intro h2 {
+    font-size: 2.6rem;
+  }
+
+  .hero-intro p:not(.eyebrow) {
+    font-size: 1rem;
+  }
+
+  .hero .slide {
+    min-height: 180px;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  #articles.grid {
+    grid-template-columns: 1fr;
+  }
+
+  .block {
+    padding-top: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .slide,
+  .tile,
+  .card,
+  .cta {
+    transition: none;
+  }
+}
