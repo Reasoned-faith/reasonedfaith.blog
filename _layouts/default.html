@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'en' }}" data-base="{{ '/' | relative_url }}" data-ver="{{ site.content_ver | default: '1' }}">
 <head>
@@ -132,9 +131,13 @@
 <header>
   <div class="wrap bar">
     {% if page.url == '/' %}<div style="margin:0;font:inherit;display:flex">{% endif %}
-    <a href="{{ '/' | relative_url }}" class="logo" aria-label="{{ site.title }} home">
-      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><path d="M20 7v26M12 15h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M8 33c4-3 8-3 12 0 4-3 8-3 12 0" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>{{ site.title }}</span>
+    <a href="{{ '/' | relative_url }}" class="logo" aria-label="Reasoned Faith home">
+      <img
+        src="{{ '/assets/img/reasoned-faith-logo.svg' | relative_url }}"
+        alt="Reasoned Faith"
+        width="320"
+        height="88"
+      >
     </a>
     {% if page.url == '/' %}</div>{% endif %}
     <nav id="nav" aria-label="Main">
