@@ -10,46 +10,55 @@ title: Home
   aria-roledescription="carousel"
   aria-label="Featured articles">
 
-  <h1 class="sr-only">
-    Reasoned Faith – Christian Theology, Biblical Studies and Apologetics
-  </h1>
-
   <div class="hero-intro">
     <p class="eyebrow">BIBLICAL TRUTH. REASONED FAITH.</p>
-    <h2>Know the Truth. Defend the Faith.</h2>
-    <p>
+
+    <h1>Know the Truth. Defend the Faith.</h1>
+
+    <p class="hero-description">
       Explore sound Christian theology, examine the evidence
       for Christianity, and discover biblical answers to
       life's most challenging questions.
     </p>
+
     <a class="cta" href="{{ '/articles/' | relative_url }}">
       Explore Articles
     </a>
   </div>
 
-  {% for p in arts limit: 4 %}
-  <div class="slide{% if forloop.first %} on{% endif %}">
-    <h2>{{ p.title }}</h2>
-    <p>{{ p.excerpt | strip_html | truncate: 170 }}</p>
-    <a class="cta" href="{{ p.url | relative_url }}">
-      Read the article
-    </a>
-  </div>
-  {% endfor %}
+  <div class="hero-featured">
+    <p class="featured-label">FEATURED ARTICLES</p>
 
-  <div class="ctl">
-    <button type="button" data-go="-1" aria-label="Previous article">
-      Previous
-    </button>
-    <button type="button" data-go="1" aria-label="Next article">
-      Next
-    </button>
-    <button type="button" id="pause">Pause</button>
+    {% for p in arts limit: 4 %}
+    <div class="slide{% if forloop.first %} on{% endif %}"
+      aria-hidden="{% unless forloop.first %}true{% else %}false{% endunless %}">
+
+      <h2>{{ p.title }}</h2>
+
+      <p>{{ p.excerpt | strip_html | truncate: 170 }}</p>
+
+      <a class="cta" href="{{ p.url | relative_url }}">
+        Read the Article
+      </a>
+    </div>
+    {% endfor %}
+
+    <div class="ctl">
+      <button type="button" data-go="-1"
+        aria-label="Previous article">Previous</button>
+
+      <button type="button" data-go="1"
+        aria-label="Next article">Next</button>
+
+      <button type="button" id="pause">Pause</button>
+    </div>
   </div>
+
 </section>
 
 <section class="block">
   <h2>Explore Our Topics</h2>
+
   <p>
     Discover biblical teaching, Christian doctrine and
     thoughtful answers to questions about the Christian faith.
@@ -77,6 +86,7 @@ title: Home
 
 <section class="block">
   <h2>Latest Articles</h2>
+
   <p>
     Read our latest articles on Scripture, theology,
     apologetics and Christian living.
@@ -91,6 +101,7 @@ title: Home
       <button class="more-btn" id="more" type="button">
         More Articles
       </button>
+
       <button class="more-btn" id="less" type="button"
         style="display:none">
         Show Less
@@ -105,12 +116,15 @@ title: Home
 
 <section class="block who">
   <h2>About Reasoned Faith</h2>
+
   <p>{{ site.description }}</p>
+
   <p>
     Our mission is to encourage believers to understand
     what they believe, examine the foundations of their faith,
     and confidently communicate the truth of the Gospel.
   </p>
+
   <a class="cta" href="{{ '/about/' | relative_url }}">
     Discover Our Mission
   </a>
@@ -122,52 +136,64 @@ window.VERSES = {{ site.data.verses | jsonify }};
 
 <script>
 (function () {
-  var h = document.getElementById("hero");
-  if (!h) return;
+  var hero = document.getElementById("hero");
+  if (!hero) return;
 
-  var slides = h.querySelectorAll(".slide");
+  var slides = hero.querySelectorAll(".slide");
+  var controls = hero.querySelector(".ctl");
   var pause = document.getElementById("pause");
-  var i = 0;
-  var stopped = matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
 
-  if (slides.length < 2) {
-    var controls = h.querySelector(".ctl");
+  if (!slides.length) {
     if (controls) controls.hidden = true;
     return;
   }
 
-  function go(direction) {
-    slides[i].classList.remove("on");
-    i = (i + direction + slides.length) % slides.length;
-    slides[i].classList.add("on");
+  var index = 0;
+  var stopped = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function showSlide(nextIndex) {
+    slides[index].classList.remove("on");
+    slides[index].setAttribute("aria-hidden", "true");
+
+    index = (nextIndex + slides.length) % slides.length;
+
+    slides[index].classList.add("on");
+    slides[index].setAttribute("aria-hidden", "false");
   }
 
-  h.querySelectorAll("[data-go]").forEach(function (button) {
+  if (slides.length < 2) {
+    if (controls) controls.hidden = true;
+    return;
+  }
+
+  hero.querySelectorAll("[data-go]").forEach(function (button) {
     button.addEventListener("click", function () {
-      go(Number(button.dataset.go));
+      showSlide(index + Number(button.dataset.go));
     });
   });
 
-  function updatePauseLabel() {
-    pause.textContent = stopped ? "Play" : "Pause";
+  if (pause) {
+    function updatePauseLabel() {
+      pause.textContent = stopped ? "Play" : "Pause";
+    }
+
+    pause.addEventListener("click", function () {
+      stopped = !stopped;
+      updatePauseLabel();
+    });
+
+    updatePauseLabel();
   }
 
-  pause.addEventListener("click", function () {
-    stopped = !stopped;
-    updatePauseLabel();
-  });
-
-  updatePauseLabel();
-
-  setInterval(function () {
+  window.setInterval(function () {
     if (
       !stopped &&
-      !h.matches(":hover, :focus-within")
+      !hero.matches(":hover, :focus-within")
     ) {
-      go(1);
+      showSlide(index + 1);
     }
   }, 6000);
+
 })();
 </script>
