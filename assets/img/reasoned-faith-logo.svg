@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88" role="img" aria-labelledby="title desc">
+  <title id="title">Reasoned Faith</title>
+  <desc id="desc">An open Bible with a cross, beside the words Reasoned Faith.</desc>
+  <g transform="translate(8 8)">
+    <rect x="0" y="0" width="72" height="72" rx="16" fill="#172A45"/>
+    <path d="M36 24v31" fill="none" stroke="#F7F3EA" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M36 14v22M27 23h18" fill="none" stroke="#C6A15B" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M13 36c8-4 16-3 23 2 7-5 15-6 23-2v21c-8-4-16-3-23 2-7-5-15-6-23-2z" fill="none" stroke="#F7F3EA" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M36 38v21" fill="none" stroke="#C6A15B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M18 43c4-1 8 0 11 2M18 50c4-1 8 0 11 2M54 43c-4-1-8 0-11 2M54 50c-4-1-8 0-11 2" fill="none" stroke="#F7F3EA" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
+  </g>
+  <text x="94" y="43" fill="#172A45" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" letter-spacing="-.7">Reasoned</text>
+  <text x="94" y="69" fill="#8A1C2B" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" letter-spacing="1.1">FAITH</text>
+  <path d="M95 76h117" stroke="#C6A15B" stroke-width="2" stroke-linecap="round"/>
+</svg>
