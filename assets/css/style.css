@@ -852,3 +852,22 @@ header .rfs-drop{--bg:#fff;--surface:#fff;--text:#14181f;--muted:#566;--line:#dd
     transition: none;
   }
 }
+/* Reasoned Faith official logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  display: block;
+  width: 220px;
+  height: auto;
+  max-width: 55vw;
+}
+
+@media (max-width: 600px) {
+  .logo img {
+    width: 175px;
+  }
+}
