@@ -871,3 +871,173 @@ header .rfs-drop{--bg:#fff;--surface:#fff;--text:#14181f;--muted:#566;--line:#dd
     width: 175px;
   }
 }
+
+/* =====================================
+   REASONED FAITH - HERO SECTION
+===================================== */
+
+.hero.full {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 7%;
+  border-radius: 0;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(180, 137, 65, 0.24),
+      transparent 34%
+    ),
+    linear-gradient(
+      120deg,
+      #101d35 0%,
+      #182b49 55%,
+      #351c2b 100%
+    );
+}
+
+.hero.full::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -100px;
+  bottom: -140px;
+  border: 1px solid rgba(201, 164, 93, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-intro,
+.hero-featured {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.hero-intro {
+  padding: 20px 0 55px;
+  text-align: center;
+}
+
+.hero-intro .eyebrow {
+  color: #d5b36c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero-intro h1 {
+  color: #ffffff;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.08;
+  margin: 18px 0;
+}
+
+.hero-description {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  color: #e0e5ed;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero.full .cta {
+  display: inline-block;
+  background: #b18a49;
+  color: #ffffff;
+  padding: 13px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero.full .cta:hover {
+  background: #c49c59;
+}
+
+.featured-label {
+  color: #d5b36c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-featured {
+  max-width: 700px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  padding-top: 25px;
+}
+
+.hero .slide {
+  display: none;
+  animation: heroFade .5s ease;
+}
+
+.hero .slide.on {
+  display: block;
+}
+
+.hero .slide h2 {
+  color: #ffffff;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 4vw, 38px);
+  margin: 10px 0;
+}
+
+.hero .slide p {
+  color: #dce2ec;
+  line-height: 1.7;
+}
+
+.hero .ctl {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.hero .ctl button {
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 4px;
+  padding: 9px 15px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.hero .ctl button:hover {
+  background: rgba(255,255,255,.12);
+}
+
+@keyframes heroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .hero.full {
+    padding: 48px 22px;
+  }
+
+  .hero-intro {
+    padding: 12px 0 38px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero .ctl button {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .slide {
+    animation: none;
+  }
+}
